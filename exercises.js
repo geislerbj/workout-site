@@ -21,7 +21,8 @@ async function init() {
 
 async function loadExercises() {
   const { data, error } = await sb
-    .from('workout.exercises')
+    .schema('workout')
+    .from('exercises')
     .select('*')
     .order('name');
   if (error) { console.error(error); return; }
@@ -125,9 +126,9 @@ async function saveExercise(evt) {
 
   let error;
   if (id) {
-    ({ error } = await sb.from('workout.exercises').update(payload).eq('id', id));
+    ({ error } = await sb.schema('workout').from('exercises').update(payload).eq('id', id));
   } else {
-    ({ error } = await sb.from('workout.exercises').insert(payload));
+    ({ error } = await sb.schema('workout').from('exercises').insert(payload));
   }
 
   if (error) { alert('Error saving: ' + error.message); return; }
@@ -138,7 +139,7 @@ async function saveExercise(evt) {
 async function deleteExercise() {
   const id = document.getElementById('exercise-id').value;
   if (!id || !confirm('Delete this exercise?')) return;
-  const { error } = await sb.from('workout.exercises').delete().eq('id', id);
+  const { error } = await sb.schema('workout').from('exercises').delete().eq('id', id);
   if (error) { alert('Error deleting: ' + error.message); return; }
   closeModal();
   await loadExercises();

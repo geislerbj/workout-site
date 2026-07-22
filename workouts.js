@@ -21,14 +21,15 @@ async function init() {
 }
 
 async function loadExercises() {
-  const { data } = await sb.from('workout.exercises').select('id, name, muscle_group, equipment');
+  const { data } = await sb.schema('workout').from('exercises').select('id, name, muscle_group, equipment');
   (data || []).forEach(e => { allExercises[e.id] = e; });
 }
 
 async function loadWorkouts() {
   const { data, error } = await sb
-    .from('workout.workouts')
-    .select(`*, workout.workout_exercises(exercise_id, sets, reps, rest_seconds, notes, sort_order)`)
+    .schema('workout')
+    .from('workouts')
+    .select(`*, workout_exercises(exercise_id, sets, reps, rest_seconds, notes, sort_order)`)
     .eq('mode', mode)
     .order('workout_type');
   if (error) { console.error(error); return; }
@@ -54,7 +55,7 @@ function renderGrid() {
     .filter(t => byType[t])
     .flatMap(t => byType[t])
     .map(w => {
-      const exs = (w['workout.workout_exercises'] || []);
+      const exs = (w['workout_exercises'] || []);
       const muscleGroups = [...new Set(exs.map(e => allExercises[e.exercise_id]?.muscle_group).filter(Boolean))];
       return `
         <div class="workout-card" data-id="${w.id}">
@@ -81,7 +82,7 @@ function openWorkout(id) {
   document.getElementById('wm-chip').innerHTML = typeChip(w.workout_type);
   document.getElementById('wm-description').textContent = w.description || '';
 
-  const exs = (w['workout.workout_exercises'] || [])
+  const exs = (w['workout_exercises'] || [])
     .slice()
     .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
 

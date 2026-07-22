@@ -35,7 +35,8 @@ async function init() {
 
 async function loadWorkouts() {
   const { data, error } = await sb
-    .from('workout.workouts')
+    .schema('workout')
+    .from('workouts')
     .select('*')
     .eq('mode', mode)
     .order('workout_type');
@@ -55,7 +56,8 @@ async function loadPlan() {
   if (!start || !end) return;
 
   const { data, error } = await sb
-    .from('workout.plan')
+    .schema('workout')
+    .from('plan')
     .select('*')
     .gte('date', start)
     .lte('date', end);
@@ -200,7 +202,7 @@ async function savePlan() {
     mode,
   }));
 
-  const { error } = await sb.from('workout.plan').upsert(upserts, { onConflict: 'date' });
+  const { error } = await sb.schema('workout').from('plan').upsert(upserts, { onConflict: 'date' });
   if (error) { alert('Save failed: ' + error.message); btn.textContent = 'Save Plan'; return; }
   btn.textContent = 'Saved ✓';
   setTimeout(() => { btn.textContent = 'Save Plan'; }, 2000);
