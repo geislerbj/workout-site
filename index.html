@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Planner</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">💪 Workout</a>
+  <a href="/" class="active">Plan</a>
+  <a href="/workouts.html">Workouts</a>
+  <a href="/exercises.html">Exercises</a>
+  <div class="nav-spacer"></div>
+  <div class="mode-toggle">
+    <button id="gym-btn" class="active" onclick="setMode('gym')">🏋️ Gym</button>
+    <button id="home-btn" onclick="setMode('home')">🏠 Home</button>
+  </div>
+</nav>
+
+<main>
+  <h1>Workout Plan</h1>
+
+  <div class="date-range-bar">
+    <label>From</label>
+    <input type="date" id="start-date" />
+    <label>To</label>
+    <input type="date" id="end-date" />
+    <button class="btn" id="load-btn">Load</button>
+    <button class="btn btn-accent" id="fill-btn">⚡ Smart Fill</button>
+    <button class="btn btn-ghost btn-sm" id="clear-btn">Clear All</button>
+    <button class="btn btn-sm" id="save-btn">Save Plan</button>
+  </div>
+
+  <div class="calendar-grid" id="calendar-grid">
+    <div class="empty">Select a date range and click Load.</div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="plan.js"></script>
+</body>
+</html>

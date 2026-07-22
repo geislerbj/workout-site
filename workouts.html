@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workouts — Workout Planner</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">💪 Workout</a>
+  <a href="/">Plan</a>
+  <a href="/workouts.html" class="active">Workouts</a>
+  <a href="/exercises.html">Exercises</a>
+  <div class="nav-spacer"></div>
+  <div class="mode-toggle">
+    <button id="gym-btn" class="active" onclick="setMode('gym')">🏋️ Gym</button>
+    <button id="home-btn" onclick="setMode('home')">🏠 Home</button>
+  </div>
+</nav>
+
+<main>
+  <h1>Workouts</h1>
+  <div class="workout-grid" id="workout-grid">
+    <div class="empty">Loading…</div>
+  </div>
+</main>
+
+<!-- Workout Detail Modal -->
+<div class="modal-backdrop" id="workout-modal">
+  <div class="modal" style="max-width:700px;">
+    <div class="modal-header">
+      <div>
+        <h2 id="wm-name"></h2>
+        <div id="wm-chip" style="margin-top:0.3rem;"></div>
+      </div>
+      <button class="modal-close" id="wm-close">&times;</button>
+    </div>
+    <div id="wm-description" style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.2rem;"></div>
+    <div id="wm-exercises"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="workouts.js"></script>
+</body>
+</html>

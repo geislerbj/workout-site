@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercises — Workout Planner</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">💪 Workout</a>
+  <a href="/">Plan</a>
+  <a href="/workouts.html">Workouts</a>
+  <a href="/exercises.html" class="active">Exercises</a>
+  <div class="nav-spacer"></div>
+  <div class="mode-toggle">
+    <button id="gym-btn" class="active" onclick="setMode('gym')">🏋️ Gym</button>
+    <button id="home-btn" onclick="setMode('home')">🏠 Home</button>
+  </div>
+</nav>
+
+<main>
+  <h1>Exercises</h1>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Search exercises…" style="width:220px;flex:none;" />
+    <select id="muscle-filter" style="width:160px;flex:none;">
+      <option value="">All muscles</option>
+    </select>
+    <select id="equip-filter" style="width:160px;flex:none;">
+      <option value="">All equipment</option>
+    </select>
+    <button class="btn btn-sm" id="add-btn">+ Add Exercise</button>
+    <div class="nav-spacer"></div>
+    <span id="count" style="color:var(--text-muted);font-size:0.82rem;"></span>
+  </div>
+
+  <div class="exercise-grid" id="exercise-grid">
+    <div class="empty">Loading…</div>
+  </div>
+</main>
+
+<!-- Exercise Modal -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Add Exercise</h2>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <form id="exercise-form">
+      <input type="hidden" id="exercise-id" />
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="ex-name" required />
+      </div>
+      <div class="form-group">
+        <label>Muscle Group</label>
+        <input type="text" id="ex-muscle" placeholder="e.g. Chest, Back, Quads" />
+      </div>
+      <div class="form-group">
+        <label>Equipment</label>
+        <input type="text" id="ex-equipment" placeholder="e.g. Barbell, Dumbbell, Bodyweight" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="ex-category">
+          <option value="push">Push</option>
+          <option value="pull">Pull</option>
+          <option value="legs">Legs</option>
+          <option value="core">Core</option>
+          <option value="cardio">Cardio</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Instructions</label>
+        <textarea id="ex-instructions" placeholder="How to perform this exercise…"></textarea>
+      </div>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1rem;">
+        <button type="button" id="delete-btn" class="btn btn-ghost btn-sm" style="margin-right:auto;">Delete</button>
+        <button type="button" id="cancel-btn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-accent">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="exercises.js"></script>
+</body>
+</html>
